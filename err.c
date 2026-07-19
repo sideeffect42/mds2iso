@@ -1,10 +1,10 @@
-#if defined(__MINGW32__) || defined(__sgi)
+#include "err.h"
+#ifdef _NEEDS_ERR_IMPL
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdarg.h>
 
-#include "err.h"
 #include "progname.h"
 
 void verr(int eval, const char *fmt, va_list args)

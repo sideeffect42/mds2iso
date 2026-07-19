@@ -4,7 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#if defined(__MINGW32__) || defined(__sgi)
+#if defined(__MINGW32__) || defined(__sgi) || defined(_AIX)
+#define _NEEDS_ERR_IMPL 1
 
 void err(int eval, const char *fmt, ...);
 void errx(int eval, const char *fmt, ...);

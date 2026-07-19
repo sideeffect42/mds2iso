@@ -117,8 +117,32 @@
 
 #	define be32toh(x) ntohl(x)
 #	define be16toh(x) ntohs(x)
-#	define htobe32(x) ntohl(x)
-#	define htobe16(x) ntohs(x)
+#	define htobe32(x) htonl(x)
+#	define htobe16(x) htons(x)
+
+#elif defined(_AIX)
+
+#	if BYTE_ORDER == BIG_ENDIAN
+
+#	define be64toh(x) (x)
+#	define be32toh(x) (x)
+#	define be16toh(x) (x)
+#	define htobe64(x) (x)
+#	define htobe32(x) (x)
+#	define htobe16(x) (x)
+
+#	define le64toh(x) __builtin_bswap64(x)
+#	define le32toh(x) __builtin_bswap32(x)
+#	define le16toh(x) __builtin_bswap16(x)
+#	define htole64(x) __builtin_bswap64(x)
+#	define htole32(x) __builtin_bswap32(x)
+#	define htole16(x) __builtin_bswap16(x)
+
+#	else
+
+#	error little-endian AIX is not supported
+
+#	endif
 
 #else
 

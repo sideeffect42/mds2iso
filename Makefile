@@ -1,9 +1,12 @@
-target  ?= mds2iso
-objects := mds2iso.o hexdump.o mapfile.o err.o progname.o
-#CC=c99
+.POSIX:
+
+target  = mds2iso
+objects = hexdump.o mapfile.o err.o progname.o mds2iso.o
+CC = /opt/freeware/bin/gcc
+CFLAGS = -maix64
 
 .PHONY: all
-all:	$(target) README
+all:	$(target)
 
 .PHONY: clean
 clean:
@@ -23,3 +26,4 @@ README: ${target}.1
 	MANWIDTH=77 man --nh --nj ./${target}.1 | col -b > $@
 
 $(target): $(objects)
+	$(CC) $(CFLAGS) -o $@ $(objects)

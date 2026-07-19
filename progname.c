@@ -1,9 +1,7 @@
 #include <string.h>
 #include "progname.h"
 
-#if defined(__MINGW32__) || defined(__sgi)
 char *__progname = NULL;
-#endif
 
 void progname_init(int argc, char *argv[])
 {

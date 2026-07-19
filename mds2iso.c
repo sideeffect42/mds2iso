@@ -15,7 +15,6 @@
 #include "stdnoreturn.h"
 #include "version.h"
 
-extern char *__progname;
 static void noreturn usage(void);
 
 enum trackmode_e {
